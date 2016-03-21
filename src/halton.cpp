@@ -30,17 +30,42 @@ NumericVector halton(int H, int prime = 3, int burn = 30){
 	}
 
 	NumericVector out(H);
-
 	int j;
 
 	for(int i = 0 ; i < H ; i++){
-
 		j = i + burn + 1;
-
 		out[i] = hnum(j,prime);
-
 	}
+
 	return(out);
 
 }
 
+//' Simulate draws from a normal distribution using a halton sequence
+//' @param H the length of the halton sequnce
+//' @param mean the mean of the normal distribution
+//' @param sd the standard deviation of the normal distribution
+//' @param prime the base number used to construct the Halton sequence, defaults to 3
+//' @param burn the number of elements to "burn" from the beginning of the halton sequence, defualts to 30
+//' @export hnorm
+// [[Rcpp::export]]
+NumericVector hnorm(int H, double mean = 0, double sd = 1, int prime = 3, int burn = 30){
+	NumericVector HH = halton(H, prime, burn);
+	NumericVector res = qnorm(HH, mean, sd);
+	return(res);
+}
+//
+//' Simulate draws from a gamma distribution using a halton sequence
+//' @param H the length of the halton sequnce
+//' @param shape the shape parameter of the normal distribution
+//' @param scale the scale parameter of the normal distribution
+//' @param prime the base number used to construct the Halton sequence, defaults to 3
+//' @param burn the number of elements to "burn" from the beginning of the halton sequence, defualts to 30
+//' @export hnorm
+// [[Rcpp::export]]
+NumericVector hgamma(int H, double shape = 0, double scale = 1, int prime = 3, int burn = 30){
+
+	NumericVector HH = halton(H, prime, burn);
+	NumericVector res = qnorm(HH, shape, scale);
+	return(res);
+}

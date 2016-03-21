@@ -10,3 +10,25 @@ halton <- function(H, prime = 3L, burn = 30L) {
     .Call('halton_halton', PACKAGE = 'halton', H, prime, burn)
 }
 
+#' Simulate draws from a normal distribution using a halton sequence
+#' @param H the length of the halton sequnce
+#' @param mean the mean of the normal distribution
+#' @param sd the standard deviation of the normal distribution
+#' @param prime the base number used to construct the Halton sequence, defaults to 3
+#' @param burn the number of elements to "burn" from the beginning of the halton sequence, defualts to 30
+#' @export hnorm
+hnorm <- function(H, mean = 0, sd = 1, prime = 3L, burn = 30L) {
+    .Call('halton_hnorm', PACKAGE = 'halton', H, mean, sd, prime, burn)
+}
+
+#' Simulate draws from a gamma distribution using a halton sequence
+#' @param H the length of the halton sequnce
+#' @param shape the shape parameter of the normal distribution
+#' @param scale the scale parameter of the normal distribution
+#' @param prime the base number used to construct the Halton sequence, defaults to 3
+#' @param burn the number of elements to "burn" from the beginning of the halton sequence, defualts to 30
+#' @export hnorm
+hgamma <- function(H, shape = 0, scale = 1, prime = 3L, burn = 30L) {
+    .Call('halton_hgamma', PACKAGE = 'halton', H, shape, scale, prime, burn)
+}
+

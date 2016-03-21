@@ -18,3 +18,33 @@ BEGIN_RCPP
     return __result;
 END_RCPP
 }
+// hnorm
+NumericVector hnorm(int H, double mean, double sd, int prime, int burn);
+RcppExport SEXP halton_hnorm(SEXP HSEXP, SEXP meanSEXP, SEXP sdSEXP, SEXP primeSEXP, SEXP burnSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject __result;
+    Rcpp::RNGScope __rngScope;
+    Rcpp::traits::input_parameter< int >::type H(HSEXP);
+    Rcpp::traits::input_parameter< double >::type mean(meanSEXP);
+    Rcpp::traits::input_parameter< double >::type sd(sdSEXP);
+    Rcpp::traits::input_parameter< int >::type prime(primeSEXP);
+    Rcpp::traits::input_parameter< int >::type burn(burnSEXP);
+    __result = Rcpp::wrap(hnorm(H, mean, sd, prime, burn));
+    return __result;
+END_RCPP
+}
+// hgamma
+NumericVector hgamma(int H, double shape, double scale, int prime, int burn);
+RcppExport SEXP halton_hgamma(SEXP HSEXP, SEXP shapeSEXP, SEXP scaleSEXP, SEXP primeSEXP, SEXP burnSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject __result;
+    Rcpp::RNGScope __rngScope;
+    Rcpp::traits::input_parameter< int >::type H(HSEXP);
+    Rcpp::traits::input_parameter< double >::type shape(shapeSEXP);
+    Rcpp::traits::input_parameter< double >::type scale(scaleSEXP);
+    Rcpp::traits::input_parameter< int >::type prime(primeSEXP);
+    Rcpp::traits::input_parameter< int >::type burn(burnSEXP);
+    __result = Rcpp::wrap(hgamma(H, shape, scale, prime, burn));
+    return __result;
+END_RCPP
+}
