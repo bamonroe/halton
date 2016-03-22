@@ -1,11 +1,11 @@
 Package: halton
-Title: What the Package Does (one line, title case)
-Version: 0.0.0.9000
-Authors@R: person("First", "Last", email = "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
+Title: Psuedo-random number generation for commonly used distributions utilizing Halton sequences.
+Version: 0.1.0.0
+Authors@R: person("Brian", "Monroe", email = "brianalbertmonroe@gmail.com", role = c("aut", "cre"))
+Description: This package sets up random number generators for coommonly used distributions utilizing Halton sequences. The code is written in C++ and very fast.
 Depends:
     R (>= 3.2.3)
-License: What license is it under?
+License: GPL2
 LazyData: true
 LinkingTo: Rcpp
 Imports:
