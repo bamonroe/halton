@@ -18,6 +18,21 @@ BEGIN_RCPP
     return __result;
 END_RCPP
 }
+// hunif
+NumericVector hunif(int H, double min, double max, int prime, int burn);
+RcppExport SEXP halton_hunif(SEXP HSEXP, SEXP minSEXP, SEXP maxSEXP, SEXP primeSEXP, SEXP burnSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject __result;
+    Rcpp::RNGScope __rngScope;
+    Rcpp::traits::input_parameter< int >::type H(HSEXP);
+    Rcpp::traits::input_parameter< double >::type min(minSEXP);
+    Rcpp::traits::input_parameter< double >::type max(maxSEXP);
+    Rcpp::traits::input_parameter< int >::type prime(primeSEXP);
+    Rcpp::traits::input_parameter< int >::type burn(burnSEXP);
+    __result = Rcpp::wrap(hunif(H, min, max, prime, burn));
+    return __result;
+END_RCPP
+}
 // hnorm
 NumericVector hnorm(int H, double mean, double sd, int prime, int burn);
 RcppExport SEXP halton_hnorm(SEXP HSEXP, SEXP meanSEXP, SEXP sdSEXP, SEXP primeSEXP, SEXP burnSEXP) {

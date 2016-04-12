@@ -2,5 +2,6 @@
 
 export(halton)
 export(hnorm)
+export(hunif)
 importFrom(Rcpp,sourceCpp)
 useDynLib(halton)
