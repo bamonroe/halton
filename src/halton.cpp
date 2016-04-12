@@ -41,6 +41,38 @@ NumericVector halton(int H, int prime = 3, int burn = 30){
 
 }
 
+//' Generate uniformly distributed numbers using a Halton sequence
+//' @param H the length of the halton sequnce
+//' @param min the lower bound of the distribution
+//' @param max the upper bound of the distribution
+//' @param prime the base number used to construct the Halton sequence, defaults to 3
+//' @param burn the number of elements to "burn" from the beginning of the halton sequence, defualts to 30
+//' @export hunif
+// [[Rcpp::export]]
+NumericVector hunif(int H, double min = 0, double max = 1, int prime = 3, int burn = 30){
+
+	// The initial element can't be less than 1
+	if( burn < 0){
+		burn = 0;
+	}
+	if( prime < 1){
+		prime = 3;
+	}
+
+	NumericVector out(H);
+	int j;
+
+	for(int i = 0 ; i < H ; i++){
+		j = i + burn + 1;
+		out[i] = hnum(j,prime);
+	}
+
+	out = out*(max - min) + min;
+
+	return(out);
+
+}
+
 //' Simulate draws from a normal distribution using a halton sequence
 //' @param H the length of the halton sequnce
 //' @param mean the mean of the normal distribution
