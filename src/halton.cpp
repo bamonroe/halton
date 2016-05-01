@@ -1,5 +1,6 @@
+#include <RcppArmadillo.h>
+// [[Rcpp::depends(RcppArmadillo)]]
 #include <math.h>
-#include <Rcpp.h>
 using namespace Rcpp;
 
 double hnum(int index,int base){

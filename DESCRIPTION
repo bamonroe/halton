@@ -4,10 +4,10 @@ Version: 0.1.0.0
 Authors@R: person("Brian", "Monroe", email = "brianalbertmonroe@gmail.com", role = c("aut", "cre"))
 Description: This package sets up random number generators for coommonly used distributions utilizing Halton sequences. The code is written in C++ and very fast.
 Depends:
-    R (>= 3.2.3)
+    R (>= 3.2.3), RcppArmadillo 
 License: GPL2
 LazyData: true
-LinkingTo: Rcpp
+LinkingTo: Rcpp , RcppArmadillo
 Imports:
-    Rcpp
+    Rcpp , RcppArmadillo 
 RoxygenNote: 5.0.1
