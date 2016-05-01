@@ -10,6 +10,17 @@ halton <- function(H, prime = 3L, burn = 30L) {
     .Call('halton_halton', PACKAGE = 'halton', H, prime, burn)
 }
 
+#' Generate uniformly distributed numbers using a Halton sequence
+#' @param H the length of the halton sequnce
+#' @param min the lower bound of the distribution
+#' @param max the upper bound of the distribution
+#' @param prime the base number used to construct the Halton sequence, defaults to 3
+#' @param burn the number of elements to "burn" from the beginning of the halton sequence, defualts to 30
+#' @export hunif
+hunif <- function(H, min = 0, max = 1, prime = 3L, burn = 30L) {
+    .Call('halton_hunif', PACKAGE = 'halton', H, min, max, prime, burn)
+}
+
 #' Simulate draws from a normal distribution using a halton sequence
 #' @param H the length of the halton sequnce
 #' @param mean the mean of the normal distribution
