@@ -1,5 +1,6 @@
 #include <RcppArmadillo.h>
 // [[Rcpp::depends(RcppArmadillo)]]
+// [[Rcpp::interfaces(r, cpp)]]
 #include <math.h>
 using namespace Rcpp;
 
@@ -21,9 +22,9 @@ double hnum(int index,int base){
 //' @param H the length of the halton sequnce
 //' @param prime the base number used to construct the Halton sequence, defaults to 3
 //' @param burn the number of elements to "burn" from the beginning of the halton sequence, defualts to 30
-//' @export halton
+//' @export hseq
 // [[Rcpp::export]]
-NumericVector halton(int H, int prime = 3, int burn = 30){
+NumericVector hseq(int H, int prime = 3, int burn = 30){
 
 	// The initial element can't be less than 1
 	if( burn < 0){
@@ -83,7 +84,7 @@ NumericVector hunif(int H, double min = 0, double max = 1, int prime = 3, int bu
 //' @export hnorm
 // [[Rcpp::export]]
 NumericVector hnorm(int H, double mean = 0, double sd = 1, int prime = 3, int burn = 30){
-	NumericVector HH = halton(H, prime, burn);
+	NumericVector HH = hseq(H, prime, burn);
 	NumericVector res = qnorm(HH, mean, sd);
 	return(res);
 }
@@ -98,7 +99,7 @@ NumericVector hnorm(int H, double mean = 0, double sd = 1, int prime = 3, int bu
 // [[Rcpp::export]]
 NumericVector hgamma(int H, double shape = 0, double scale = 1, int prime = 3, int burn = 30){
 
-	NumericVector HH = halton(H, prime, burn);
+	NumericVector HH = hseq(H, prime, burn);
 	NumericVector res = qnorm(HH, shape, scale);
 	return(res);
 }

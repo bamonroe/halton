@@ -5,9 +5,9 @@
 #' @param H the length of the halton sequnce
 #' @param prime the base number used to construct the Halton sequence, defaults to 3
 #' @param burn the number of elements to "burn" from the beginning of the halton sequence, defualts to 30
-#' @export halton
-halton <- function(H, prime = 3L, burn = 30L) {
-    .Call('halton_halton', PACKAGE = 'halton', H, prime, burn)
+#' @export hseq
+hseq <- function(H, prime = 3L, burn = 30L) {
+    .Call('halton_hseq', PACKAGE = 'halton', H, prime, burn)
 }
 
 #' Generate uniformly distributed numbers using a Halton sequence
@@ -43,3 +43,7 @@ hgamma <- function(H, shape = 0, scale = 1, prime = 3L, burn = 30L) {
     .Call('halton_hgamma', PACKAGE = 'halton', H, shape, scale, prime, burn)
 }
 
+# Register entry points for exported C++ functions
+methods::setLoadAction(function(ns) {
+    .Call('halton_RcppExport_registerCCallable', PACKAGE = 'halton')
+})
