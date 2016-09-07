@@ -88,18 +88,37 @@ NumericVector hnorm(int H, double mean = 0, double sd = 1, int prime = 3, int bu
 	NumericVector res = qnorm(HH, mean, sd);
 	return(res);
 }
-//
+
 //' Simulate draws from a gamma distribution using a halton sequence
 //' @param H the length of the halton sequnce
-//' @param shape the shape parameter of the normal distribution
-//' @param scale the scale parameter of the normal distribution
+//' @param shape the shape parameter of the gamma distribution
+//' @param scale the scale parameter of the gamma distribution
 //' @param prime the base number used to construct the Halton sequence, defaults to 3
 //' @param burn the number of elements to "burn" from the beginning of the halton sequence, defualts to 30
-//' @export hnorm
+//' @export hgamma
 // [[Rcpp::export]]
 NumericVector hgamma(int H, double shape = 0, double scale = 1, int prime = 3, int burn = 30){
 
 	NumericVector HH = hseq(H, prime, burn);
-	NumericVector res = qnorm(HH, shape, scale);
+	NumericVector res = qgamma(HH, shape, scale);
+	return(res);
+}
+
+
+//' Simulate draws from a Log-Normal distribution using a halton sequence
+//' @param H the length of the halton sequnce
+//' @param mean the mean of the distribution
+//' @param sd the standard deviation of the distribution
+//' @param prime the base number used to construct the Halton sequence, defaults to 3
+//' @param burn the number of elements to "burn" from the beginning of the halton sequence, defualts to 30
+//' @export hlnorm
+// [[Rcpp::export]]
+NumericVector hlnorm(int H, double mean = 0.5, double sd = 0.25, int prime = 3, int burn = 30){
+
+	double mu = log(mean / sqrt(1 + ( pow(sd,2) /  pow(mean,2) )));
+	double std = sqrt( log(1 + ( pow(sd,2) /  pow(mean,2) )));
+
+	NumericVector HH = hseq(H, prime, burn);
+	NumericVector res = exp(qnorm(HH, mu, std));
 	return(res);
 }

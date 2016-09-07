@@ -9,9 +9,9 @@ hgamma(H, shape = 0, scale = 1, prime = 3L, burn = 30L)
 \arguments{
 \item{H}{the length of the halton sequnce}
 
-\item{shape}{the shape parameter of the normal distribution}
+\item{shape}{the shape parameter of the gamma distribution}
 
-\item{scale}{the scale parameter of the normal distribution}
+\item{scale}{the scale parameter of the gamma distribution}
 
 \item{prime}{the base number used to construct the Halton sequence, defaults to 3}
 
