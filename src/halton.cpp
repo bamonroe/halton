@@ -1,6 +1,6 @@
-#include <RcppArmadillo.h>
 // [[Rcpp::depends(RcppArmadillo)]]
 // [[Rcpp::interfaces(r, cpp)]]
+#include <RcppArmadillo.h>
 #include <math.h>
 using namespace Rcpp;
 
@@ -122,3 +122,75 @@ NumericVector hlnorm(int H, double mean = 0.5, double sd = 0.25, int prime = 3, 
 	NumericVector res = exp(qnorm(HH, mu, std));
 	return(res);
 }
+
+//' Multivariate normal inversion.
+//' @param H the length of the halton sequnce
+//' @param means the mean of the distribution
+//' @param sigma the covariance matrix
+//' @export mvhnormInv
+// [[Rcpp::export]]
+NumericMatrix mvhnormInv( int H, arma::vec means, arma::mat sigma){
+
+	int ncols = sigma.n_cols;
+
+	arma::mat Y(H, ncols);
+
+	NumericVector hcol;
+
+	// Generate Standard Normal Distributions
+	for(int i = 0; i < ncols ; i++){
+		hcol = hnorm(H);
+		Y.col(i) = Rcpp::as<arma::colvec>(hcol);
+	}
+
+	arma::mat RES = arma::repmat(means, 1, H).t() + Y * arma::chol(sigma);
+
+	NumericMatrix OUT(H, ncols);
+
+	arma::colvec vtemp;
+	NumericVector htemp;
+
+	double mean;
+	double sd;
+
+	for(int i = 0; i < ncols ; i++){
+		vtemp = RES.col(i);
+		htemp = as<NumericVector>(wrap(vtemp));
+
+		mean = means[i];
+		sd = sqrt(sigma(i,i));
+
+		OUT(_,i) = pnorm( htemp , mean , sd );
+	}
+
+	return(OUT);
+
+}
+
+//' Multivariate normal.
+//' @param H the length of the halton sequnce
+//' @param means the mean of the distribution
+//' @param sigma the covariance matrix
+//' @export mvhnorm
+// [[Rcpp::export]]
+arma::mat mvhnorm( int H, arma::vec means, arma::mat sigma){
+
+	int ncols = sigma.n_cols;
+
+	arma::mat Y(H, ncols);
+
+	NumericVector hcol;
+
+	// Generate Standard Normal Distributions
+	for(int i = 0; i < ncols ; i++){
+		hcol = hnorm(H);
+		Y.col(i) = Rcpp::as<arma::colvec>(hcol);
+	}
+
+	arma::mat RES = arma::repmat(means, 1, H).t() + Y * arma::chol(sigma);
+
+	return(RES);
+
+}
+
+

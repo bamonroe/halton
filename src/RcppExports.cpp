@@ -177,6 +177,70 @@ RcppExport SEXP halton_hlnorm(SEXP HSEXP, SEXP meanSEXP, SEXP sdSEXP, SEXP prime
     UNPROTECT(1);
     return rcpp_result_gen;
 }
+// mvhnormInv
+NumericMatrix mvhnormInv(int H, arma::vec means, arma::mat sigma);
+static SEXP halton_mvhnormInv_try(SEXP HSEXP, SEXP meansSEXP, SEXP sigmaSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::traits::input_parameter< int >::type H(HSEXP);
+    Rcpp::traits::input_parameter< arma::vec >::type means(meansSEXP);
+    Rcpp::traits::input_parameter< arma::mat >::type sigma(sigmaSEXP);
+    rcpp_result_gen = Rcpp::wrap(mvhnormInv(H, means, sigma));
+    return rcpp_result_gen;
+END_RCPP_RETURN_ERROR
+}
+RcppExport SEXP halton_mvhnormInv(SEXP HSEXP, SEXP meansSEXP, SEXP sigmaSEXP) {
+    SEXP rcpp_result_gen;
+    {
+        Rcpp::RNGScope rcpp_rngScope_gen;
+        rcpp_result_gen = PROTECT(halton_mvhnormInv_try(HSEXP, meansSEXP, sigmaSEXP));
+    }
+    Rboolean rcpp_isInterrupt_gen = Rf_inherits(rcpp_result_gen, "interrupted-error");
+    if (rcpp_isInterrupt_gen) {
+        UNPROTECT(1);
+        Rf_onintr();
+    }
+    Rboolean rcpp_isError_gen = Rf_inherits(rcpp_result_gen, "try-error");
+    if (rcpp_isError_gen) {
+        SEXP rcpp_msgSEXP_gen = Rf_asChar(rcpp_result_gen);
+        UNPROTECT(1);
+        Rf_error(CHAR(rcpp_msgSEXP_gen));
+    }
+    UNPROTECT(1);
+    return rcpp_result_gen;
+}
+// mvhnorm
+arma::mat mvhnorm(int H, arma::vec means, arma::mat sigma);
+static SEXP halton_mvhnorm_try(SEXP HSEXP, SEXP meansSEXP, SEXP sigmaSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::traits::input_parameter< int >::type H(HSEXP);
+    Rcpp::traits::input_parameter< arma::vec >::type means(meansSEXP);
+    Rcpp::traits::input_parameter< arma::mat >::type sigma(sigmaSEXP);
+    rcpp_result_gen = Rcpp::wrap(mvhnorm(H, means, sigma));
+    return rcpp_result_gen;
+END_RCPP_RETURN_ERROR
+}
+RcppExport SEXP halton_mvhnorm(SEXP HSEXP, SEXP meansSEXP, SEXP sigmaSEXP) {
+    SEXP rcpp_result_gen;
+    {
+        Rcpp::RNGScope rcpp_rngScope_gen;
+        rcpp_result_gen = PROTECT(halton_mvhnorm_try(HSEXP, meansSEXP, sigmaSEXP));
+    }
+    Rboolean rcpp_isInterrupt_gen = Rf_inherits(rcpp_result_gen, "interrupted-error");
+    if (rcpp_isInterrupt_gen) {
+        UNPROTECT(1);
+        Rf_onintr();
+    }
+    Rboolean rcpp_isError_gen = Rf_inherits(rcpp_result_gen, "try-error");
+    if (rcpp_isError_gen) {
+        SEXP rcpp_msgSEXP_gen = Rf_asChar(rcpp_result_gen);
+        UNPROTECT(1);
+        Rf_error(CHAR(rcpp_msgSEXP_gen));
+    }
+    UNPROTECT(1);
+    return rcpp_result_gen;
+}
 
 // validate (ensure exported C++ functions exist before calling them)
 static int halton_RcppExport_validate(const char* sig) { 
@@ -187,6 +251,8 @@ static int halton_RcppExport_validate(const char* sig) {
         signatures.insert("NumericVector(*hnorm)(int,double,double,int,int)");
         signatures.insert("NumericVector(*hgamma)(int,double,double,int,int)");
         signatures.insert("NumericVector(*hlnorm)(int,double,double,int,int)");
+        signatures.insert("NumericMatrix(*mvhnormInv)(int,arma::vec,arma::mat)");
+        signatures.insert("arma::mat(*mvhnorm)(int,arma::vec,arma::mat)");
     }
     return signatures.find(sig) != signatures.end();
 }
@@ -198,6 +264,8 @@ RcppExport SEXP halton_RcppExport_registerCCallable() {
     R_RegisterCCallable("halton", "halton_hnorm", (DL_FUNC)halton_hnorm_try);
     R_RegisterCCallable("halton", "halton_hgamma", (DL_FUNC)halton_hgamma_try);
     R_RegisterCCallable("halton", "halton_hlnorm", (DL_FUNC)halton_hlnorm_try);
+    R_RegisterCCallable("halton", "halton_mvhnormInv", (DL_FUNC)halton_mvhnormInv_try);
+    R_RegisterCCallable("halton", "halton_mvhnorm", (DL_FUNC)halton_mvhnorm_try);
     R_RegisterCCallable("halton", "halton_RcppExport_validate", (DL_FUNC)halton_RcppExport_validate);
     return R_NilValue;
 }

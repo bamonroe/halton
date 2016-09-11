@@ -1,4 +1,4 @@
 #' @useDynLib halton
-#' @importFrom Rcpp sourceCpp
 #' @import RcppArmadillo
+#' @importFrom Rcpp sourceCpp
 NULL

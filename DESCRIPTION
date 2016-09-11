@@ -6,8 +6,10 @@ Description: This package sets up random number generators for coommonly used di
 Depends:
     R (>= 3.2.3), RcppArmadillo 
 License: GPL2
+Encoding: UTF-8
 LazyData: true
-LinkingTo: Rcpp , RcppArmadillo
+LinkingTo: Rcpp, RcppArmadillo
 Imports:
-    Rcpp , RcppArmadillo 
+    Rcpp, 
+    RcppArmadillo 
 RoxygenNote: 5.0.1

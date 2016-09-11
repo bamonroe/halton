@@ -120,6 +120,44 @@ namespace halton {
         return Rcpp::as<NumericVector >(rcpp_result_gen);
     }
 
+    inline NumericMatrix mvhnormInv(int H, arma::vec means, arma::mat sigma) {
+        typedef SEXP(*Ptr_mvhnormInv)(SEXP,SEXP,SEXP);
+        static Ptr_mvhnormInv p_mvhnormInv = NULL;
+        if (p_mvhnormInv == NULL) {
+            validateSignature("NumericMatrix(*mvhnormInv)(int,arma::vec,arma::mat)");
+            p_mvhnormInv = (Ptr_mvhnormInv)R_GetCCallable("halton", "halton_mvhnormInv");
+        }
+        RObject rcpp_result_gen;
+        {
+            RNGScope RCPP_rngScope_gen;
+            rcpp_result_gen = p_mvhnormInv(Rcpp::wrap(H), Rcpp::wrap(means), Rcpp::wrap(sigma));
+        }
+        if (rcpp_result_gen.inherits("interrupted-error"))
+            throw Rcpp::internal::InterruptedException();
+        if (rcpp_result_gen.inherits("try-error"))
+            throw Rcpp::exception(as<std::string>(rcpp_result_gen).c_str());
+        return Rcpp::as<NumericMatrix >(rcpp_result_gen);
+    }
+
+    inline arma::mat mvhnorm(int H, arma::vec means, arma::mat sigma) {
+        typedef SEXP(*Ptr_mvhnorm)(SEXP,SEXP,SEXP);
+        static Ptr_mvhnorm p_mvhnorm = NULL;
+        if (p_mvhnorm == NULL) {
+            validateSignature("arma::mat(*mvhnorm)(int,arma::vec,arma::mat)");
+            p_mvhnorm = (Ptr_mvhnorm)R_GetCCallable("halton", "halton_mvhnorm");
+        }
+        RObject rcpp_result_gen;
+        {
+            RNGScope RCPP_rngScope_gen;
+            rcpp_result_gen = p_mvhnorm(Rcpp::wrap(H), Rcpp::wrap(means), Rcpp::wrap(sigma));
+        }
+        if (rcpp_result_gen.inherits("interrupted-error"))
+            throw Rcpp::internal::InterruptedException();
+        if (rcpp_result_gen.inherits("try-error"))
+            throw Rcpp::exception(as<std::string>(rcpp_result_gen).c_str());
+        return Rcpp::as<arma::mat >(rcpp_result_gen);
+    }
+
 }
 
 #endif // RCPP_halton_RCPPEXPORTS_H_GEN_
