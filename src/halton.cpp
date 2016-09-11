@@ -18,6 +18,38 @@ double hnum(int index,int base){
 	return(r);
 }
 
+// A not so efficient way to get n prime numbers
+arma::vec getPrimes(int n){
+
+	int primegot = 0;
+	int i = 3;
+
+	int isprime = 0;
+
+	arma::vec result(n);
+
+	while(primegot < n){
+
+		for(int j = 2; j < i ; j++){
+			if( i % j == 0){
+				isprime=1;
+				break;
+			}
+		}
+
+		if(isprime == 0){
+			result[primegot] = i;
+			primegot++;
+		}
+
+		i += 2;
+		isprime = 0;
+	}
+
+	return(result);
+
+}
+
 //' Generate a halton sequence from a base number
 //' @param H the length of the halton sequnce
 //' @param prime the base number used to construct the Halton sequence, defaults to 3
@@ -83,7 +115,7 @@ NumericVector hunif(int H, double min = 0, double max = 1, int prime = 3, int bu
 //' @param burn the number of elements to "burn" from the beginning of the halton sequence, defualts to 30
 //' @export hnorm
 // [[Rcpp::export]]
-NumericVector hnorm(int H, double mean = 0, double sd = 1, int prime = 3, int burn = 30){
+NumericVector hnorm(int H, double mean = 0.0, double sd = 1.0, int prime = 3, int burn = 30){
 	NumericVector HH = hseq(H, prime, burn);
 	NumericVector res = qnorm(HH, mean, sd);
 	return(res);
@@ -129,21 +161,25 @@ NumericVector hlnorm(int H, double mean = 0.5, double sd = 0.25, int prime = 3, 
 //' @param sigma the covariance matrix
 //' @export mvhnormInv
 // [[Rcpp::export]]
-NumericMatrix mvhnormInv( int H, arma::vec means, arma::mat sigma){
+NumericMatrix mvhnormInv( int H, arma::rowvec means, arma::mat sigma){
 
 	int ncols = sigma.n_cols;
-
 	arma::mat Y(H, ncols);
 
 	NumericVector hcol;
 
+	int burn = 50;
+
+	arma::vec primes = getPrimes(ncols);
+
 	// Generate Standard Normal Distributions
 	for(int i = 0; i < ncols ; i++){
-		hcol = hnorm(H);
+		burn += primes(i);
+		hcol = hnorm(H , 0.0, 1.0, primes(i), burn);
 		Y.col(i) = Rcpp::as<arma::colvec>(hcol);
 	}
 
-	arma::mat RES = arma::repmat(means, 1, H).t() + Y * arma::chol(sigma);
+	arma::mat RES = arma::repmat(means, H, 1) + Y * arma::chol(sigma);
 
 	NumericMatrix OUT(H, ncols);
 
@@ -173,20 +209,25 @@ NumericMatrix mvhnormInv( int H, arma::vec means, arma::mat sigma){
 //' @param sigma the covariance matrix
 //' @export mvhnorm
 // [[Rcpp::export]]
-arma::mat mvhnorm( int H, arma::vec means, arma::mat sigma){
+arma::mat mvhnorm( int H, arma::rowvec means, arma::mat sigma){
 
 	int ncols = sigma.n_cols;
 	arma::mat Y(H, ncols);
 
 	NumericVector hcol;
 
+	int burn = 50;
+
+	arma::vec primes = getPrimes(ncols);
+
 	// Generate Standard Normal Distributions
 	for(int i = 0; i < ncols ; i++){
-		hcol = hnorm(H);
+		burn += primes(i);
+		hcol = hnorm(H , 0.0, 1.0, primes(i), burn);
 		Y.col(i) = Rcpp::as<arma::colvec>(hcol);
 	}
 
-	arma::mat RES = arma::repmat(means, 1, H).t() + Y * arma::chol(sigma);
+	arma::mat RES = arma::repmat(means, H, 1) + Y * arma::chol(sigma);
 
 	return(RES);
 

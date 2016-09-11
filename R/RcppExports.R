@@ -28,7 +28,7 @@ hunif <- function(H, min = 0, max = 1, prime = 3L, burn = 30L) {
 #' @param prime the base number used to construct the Halton sequence, defaults to 3
 #' @param burn the number of elements to "burn" from the beginning of the halton sequence, defualts to 30
 #' @export hnorm
-hnorm <- function(H, mean = 0, sd = 1, prime = 3L, burn = 30L) {
+hnorm <- function(H, mean = 0.0, sd = 1.0, prime = 3L, burn = 30L) {
     .Call('halton_hnorm', PACKAGE = 'halton', H, mean, sd, prime, burn)
 }
 

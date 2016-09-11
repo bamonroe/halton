@@ -63,7 +63,7 @@ namespace halton {
         return Rcpp::as<NumericVector >(rcpp_result_gen);
     }
 
-    inline NumericVector hnorm(int H, double mean = 0, double sd = 1, int prime = 3, int burn = 30) {
+    inline NumericVector hnorm(int H, double mean = 0.0, double sd = 1.0, int prime = 3, int burn = 30) {
         typedef SEXP(*Ptr_hnorm)(SEXP,SEXP,SEXP,SEXP,SEXP);
         static Ptr_hnorm p_hnorm = NULL;
         if (p_hnorm == NULL) {
@@ -120,11 +120,11 @@ namespace halton {
         return Rcpp::as<NumericVector >(rcpp_result_gen);
     }
 
-    inline NumericMatrix mvhnormInv(int H, arma::vec means, arma::mat sigma) {
+    inline NumericMatrix mvhnormInv(int H, arma::rowvec means, arma::mat sigma) {
         typedef SEXP(*Ptr_mvhnormInv)(SEXP,SEXP,SEXP);
         static Ptr_mvhnormInv p_mvhnormInv = NULL;
         if (p_mvhnormInv == NULL) {
-            validateSignature("NumericMatrix(*mvhnormInv)(int,arma::vec,arma::mat)");
+            validateSignature("NumericMatrix(*mvhnormInv)(int,arma::rowvec,arma::mat)");
             p_mvhnormInv = (Ptr_mvhnormInv)R_GetCCallable("halton", "halton_mvhnormInv");
         }
         RObject rcpp_result_gen;
@@ -139,11 +139,11 @@ namespace halton {
         return Rcpp::as<NumericMatrix >(rcpp_result_gen);
     }
 
-    inline arma::mat mvhnorm(int H, arma::vec means, arma::mat sigma) {
+    inline arma::mat mvhnorm(int H, arma::rowvec means, arma::mat sigma) {
         typedef SEXP(*Ptr_mvhnorm)(SEXP,SEXP,SEXP);
         static Ptr_mvhnorm p_mvhnorm = NULL;
         if (p_mvhnorm == NULL) {
-            validateSignature("arma::mat(*mvhnorm)(int,arma::vec,arma::mat)");
+            validateSignature("arma::mat(*mvhnorm)(int,arma::rowvec,arma::mat)");
             p_mvhnorm = (Ptr_mvhnorm)R_GetCCallable("halton", "halton_mvhnorm");
         }
         RObject rcpp_result_gen;
