@@ -59,8 +59,8 @@ hlnorm <- function(H, mean = 0.5, sd = 0.25, prime = 3L, burn = 30L) {
 #' @param means the mean of the distribution
 #' @param sigma the covariance matrix
 #' @export mvhnormInv
-mvhnormInv <- function(H, means, sigma) {
-    .Call('halton_mvhnormInv', PACKAGE = 'halton', H, means, sigma)
+mvhnormInv <- function(H, means, sigma, burn = 30L) {
+    .Call('halton_mvhnormInv', PACKAGE = 'halton', H, means, sigma, burn)
 }
 
 #' Multivariate normal.
@@ -68,8 +68,8 @@ mvhnormInv <- function(H, means, sigma) {
 #' @param means the mean of the distribution
 #' @param sigma the covariance matrix
 #' @export mvhnorm
-mvhnorm <- function(H, means, sigma) {
-    .Call('halton_mvhnorm', PACKAGE = 'halton', H, means, sigma)
+mvhnorm <- function(H, means, sigma, burn = 30L) {
+    .Call('halton_mvhnorm', PACKAGE = 'halton', H, means, sigma, burn)
 }
 
 # Register entry points for exported C++ functions

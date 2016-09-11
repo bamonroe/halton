@@ -4,7 +4,7 @@
 \alias{mvhnormInv}
 \title{Multivariate normal inversion.}
 \usage{
-mvhnormInv(H, means, sigma)
+mvhnormInv(H, means, sigma, burn = 30L)
 }
 \arguments{
 \item{H}{the length of the halton sequnce}

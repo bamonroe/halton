@@ -161,14 +161,12 @@ NumericVector hlnorm(int H, double mean = 0.5, double sd = 0.25, int prime = 3, 
 //' @param sigma the covariance matrix
 //' @export mvhnormInv
 // [[Rcpp::export]]
-NumericMatrix mvhnormInv( int H, arma::rowvec means, arma::mat sigma){
+NumericMatrix mvhnormInv( int H, arma::rowvec means, arma::mat sigma, int burn = 30){
 
 	int ncols = sigma.n_cols;
 	arma::mat Y(H, ncols);
 
 	NumericVector hcol;
-
-	int burn = 50;
 
 	arma::vec primes = getPrimes(ncols);
 
@@ -209,14 +207,12 @@ NumericMatrix mvhnormInv( int H, arma::rowvec means, arma::mat sigma){
 //' @param sigma the covariance matrix
 //' @export mvhnorm
 // [[Rcpp::export]]
-arma::mat mvhnorm( int H, arma::rowvec means, arma::mat sigma){
+arma::mat mvhnorm( int H, arma::rowvec means, arma::mat sigma, int burn = 30){
 
 	int ncols = sigma.n_cols;
 	arma::mat Y(H, ncols);
 
 	NumericVector hcol;
-
-	int burn = 50;
 
 	arma::vec primes = getPrimes(ncols);
 

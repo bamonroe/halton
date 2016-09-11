@@ -120,17 +120,17 @@ namespace halton {
         return Rcpp::as<NumericVector >(rcpp_result_gen);
     }
 
-    inline NumericMatrix mvhnormInv(int H, arma::rowvec means, arma::mat sigma) {
-        typedef SEXP(*Ptr_mvhnormInv)(SEXP,SEXP,SEXP);
+    inline NumericMatrix mvhnormInv(int H, arma::rowvec means, arma::mat sigma, int burn = 30) {
+        typedef SEXP(*Ptr_mvhnormInv)(SEXP,SEXP,SEXP,SEXP);
         static Ptr_mvhnormInv p_mvhnormInv = NULL;
         if (p_mvhnormInv == NULL) {
-            validateSignature("NumericMatrix(*mvhnormInv)(int,arma::rowvec,arma::mat)");
+            validateSignature("NumericMatrix(*mvhnormInv)(int,arma::rowvec,arma::mat,int)");
             p_mvhnormInv = (Ptr_mvhnormInv)R_GetCCallable("halton", "halton_mvhnormInv");
         }
         RObject rcpp_result_gen;
         {
             RNGScope RCPP_rngScope_gen;
-            rcpp_result_gen = p_mvhnormInv(Rcpp::wrap(H), Rcpp::wrap(means), Rcpp::wrap(sigma));
+            rcpp_result_gen = p_mvhnormInv(Rcpp::wrap(H), Rcpp::wrap(means), Rcpp::wrap(sigma), Rcpp::wrap(burn));
         }
         if (rcpp_result_gen.inherits("interrupted-error"))
             throw Rcpp::internal::InterruptedException();
@@ -139,17 +139,17 @@ namespace halton {
         return Rcpp::as<NumericMatrix >(rcpp_result_gen);
     }
 
-    inline arma::mat mvhnorm(int H, arma::rowvec means, arma::mat sigma) {
-        typedef SEXP(*Ptr_mvhnorm)(SEXP,SEXP,SEXP);
+    inline arma::mat mvhnorm(int H, arma::rowvec means, arma::mat sigma, int burn = 30) {
+        typedef SEXP(*Ptr_mvhnorm)(SEXP,SEXP,SEXP,SEXP);
         static Ptr_mvhnorm p_mvhnorm = NULL;
         if (p_mvhnorm == NULL) {
-            validateSignature("arma::mat(*mvhnorm)(int,arma::rowvec,arma::mat)");
+            validateSignature("arma::mat(*mvhnorm)(int,arma::rowvec,arma::mat,int)");
             p_mvhnorm = (Ptr_mvhnorm)R_GetCCallable("halton", "halton_mvhnorm");
         }
         RObject rcpp_result_gen;
         {
             RNGScope RCPP_rngScope_gen;
-            rcpp_result_gen = p_mvhnorm(Rcpp::wrap(H), Rcpp::wrap(means), Rcpp::wrap(sigma));
+            rcpp_result_gen = p_mvhnorm(Rcpp::wrap(H), Rcpp::wrap(means), Rcpp::wrap(sigma), Rcpp::wrap(burn));
         }
         if (rcpp_result_gen.inherits("interrupted-error"))
             throw Rcpp::internal::InterruptedException();

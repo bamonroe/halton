@@ -4,7 +4,7 @@
 \alias{mvhnorm}
 \title{Multivariate normal.}
 \usage{
-mvhnorm(H, means, sigma)
+mvhnorm(H, means, sigma, burn = 30L)
 }
 \arguments{
 \item{H}{the length of the halton sequnce}
