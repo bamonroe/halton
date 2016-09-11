@@ -176,7 +176,6 @@ NumericMatrix mvhnormInv( int H, arma::vec means, arma::mat sigma){
 arma::mat mvhnorm( int H, arma::vec means, arma::mat sigma){
 
 	int ncols = sigma.n_cols;
-
 	arma::mat Y(H, ncols);
 
 	NumericVector hcol;
