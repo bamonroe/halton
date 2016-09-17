@@ -18,7 +18,10 @@ double hnum(int index,int base){
 	return(r);
 }
 
-// A not so efficient way to get n prime numbers
+//' Get n prime numbers
+//' @param n the number of prime numbers to get, starting from 3
+//' @export getPrimes
+// [[Rcpp::export]]
 arma::vec getPrimes(int n){
 
 	int primegot = 0;
