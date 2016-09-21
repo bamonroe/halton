@@ -9,6 +9,36 @@
 
 using namespace Rcpp;
 
+// getPrimes
+arma::vec getPrimes(int n);
+static SEXP halton_getPrimes_try(SEXP nSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::traits::input_parameter< int >::type n(nSEXP);
+    rcpp_result_gen = Rcpp::wrap(getPrimes(n));
+    return rcpp_result_gen;
+END_RCPP_RETURN_ERROR
+}
+RcppExport SEXP halton_getPrimes(SEXP nSEXP) {
+    SEXP rcpp_result_gen;
+    {
+        Rcpp::RNGScope rcpp_rngScope_gen;
+        rcpp_result_gen = PROTECT(halton_getPrimes_try(nSEXP));
+    }
+    Rboolean rcpp_isInterrupt_gen = Rf_inherits(rcpp_result_gen, "interrupted-error");
+    if (rcpp_isInterrupt_gen) {
+        UNPROTECT(1);
+        Rf_onintr();
+    }
+    Rboolean rcpp_isError_gen = Rf_inherits(rcpp_result_gen, "try-error");
+    if (rcpp_isError_gen) {
+        SEXP rcpp_msgSEXP_gen = Rf_asChar(rcpp_result_gen);
+        UNPROTECT(1);
+        Rf_error(CHAR(rcpp_msgSEXP_gen));
+    }
+    UNPROTECT(1);
+    return rcpp_result_gen;
+}
 // hseq
 NumericVector hseq(int H, int prime, int burn);
 static SEXP halton_hseq_try(SEXP HSEXP, SEXP primeSEXP, SEXP burnSEXP) {
@@ -248,6 +278,7 @@ RcppExport SEXP halton_mvhnorm(SEXP HSEXP, SEXP meansSEXP, SEXP sigmaSEXP, SEXP 
 static int halton_RcppExport_validate(const char* sig) { 
     static std::set<std::string> signatures;
     if (signatures.empty()) {
+        signatures.insert("arma::vec(*getPrimes)(int)");
         signatures.insert("NumericVector(*hseq)(int,int,int)");
         signatures.insert("NumericVector(*hunif)(int,double,double,int,int)");
         signatures.insert("NumericVector(*hnorm)(int,double,double,int,int)");
@@ -261,6 +292,7 @@ static int halton_RcppExport_validate(const char* sig) {
 
 // registerCCallable (register entry points for exported C++ functions)
 RcppExport SEXP halton_RcppExport_registerCCallable() { 
+    R_RegisterCCallable("halton", "halton_getPrimes", (DL_FUNC)halton_getPrimes_try);
     R_RegisterCCallable("halton", "halton_hseq", (DL_FUNC)halton_hseq_try);
     R_RegisterCCallable("halton", "halton_hunif", (DL_FUNC)halton_hunif_try);
     R_RegisterCCallable("halton", "halton_hnorm", (DL_FUNC)halton_hnorm_try);

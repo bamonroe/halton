@@ -25,6 +25,25 @@ namespace halton {
         }
     }
 
+    inline arma::vec getPrimes(int n) {
+        typedef SEXP(*Ptr_getPrimes)(SEXP);
+        static Ptr_getPrimes p_getPrimes = NULL;
+        if (p_getPrimes == NULL) {
+            validateSignature("arma::vec(*getPrimes)(int)");
+            p_getPrimes = (Ptr_getPrimes)R_GetCCallable("halton", "halton_getPrimes");
+        }
+        RObject rcpp_result_gen;
+        {
+            RNGScope RCPP_rngScope_gen;
+            rcpp_result_gen = p_getPrimes(Rcpp::wrap(n));
+        }
+        if (rcpp_result_gen.inherits("interrupted-error"))
+            throw Rcpp::internal::InterruptedException();
+        if (rcpp_result_gen.inherits("try-error"))
+            throw Rcpp::exception(as<std::string>(rcpp_result_gen).c_str());
+        return Rcpp::as<arma::vec >(rcpp_result_gen);
+    }
+
     inline NumericVector hseq(int H, int prime = 3, int burn = 30) {
         typedef SEXP(*Ptr_hseq)(SEXP,SEXP,SEXP);
         static Ptr_hseq p_hseq = NULL;
