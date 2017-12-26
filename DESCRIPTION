@@ -1,6 +1,6 @@
 Package: halton
 Title: Psuedo-random number generation for commonly used distributions utilizing Halton sequences.
-Version: 0.5.0.0
+Version: 0.5.0.1
 Authors@R: person("Brian", "Monroe", email = "brianalbertmonroe@gmail.com", role = c("aut", "cre"))
 Description: This package sets up random number generators for coommonly used distributions utilizing Halton sequences. The code is written in C++ and very fast.
 Depends:
