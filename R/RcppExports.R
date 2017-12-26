@@ -5,7 +5,7 @@
 #' @param n the number of prime numbers to get, starting from 3
 #' @export getPrimes
 getPrimes <- function(n) {
-    .Call('halton_getPrimes', PACKAGE = 'halton', n)
+    .Call('_halton_getPrimes', PACKAGE = 'halton', n)
 }
 
 #' Generate a halton sequence from a base number
@@ -14,7 +14,7 @@ getPrimes <- function(n) {
 #' @param burn the number of elements to "burn" from the beginning of the halton sequence, defualts to 30
 #' @export hseq
 hseq <- function(H, prime = 3L, burn = 30L) {
-    .Call('halton_hseq', PACKAGE = 'halton', H, prime, burn)
+    .Call('_halton_hseq', PACKAGE = 'halton', H, prime, burn)
 }
 
 #' Generate uniformly distributed numbers using a Halton sequence
@@ -25,7 +25,7 @@ hseq <- function(H, prime = 3L, burn = 30L) {
 #' @param burn the number of elements to "burn" from the beginning of the halton sequence, defualts to 30
 #' @export hunif
 hunif <- function(H, min = 0, max = 1, prime = 3L, burn = 30L) {
-    .Call('halton_hunif', PACKAGE = 'halton', H, min, max, prime, burn)
+    .Call('_halton_hunif', PACKAGE = 'halton', H, min, max, prime, burn)
 }
 
 #' Simulate draws from a normal distribution using a halton sequence
@@ -36,7 +36,7 @@ hunif <- function(H, min = 0, max = 1, prime = 3L, burn = 30L) {
 #' @param burn the number of elements to "burn" from the beginning of the halton sequence, defualts to 30
 #' @export hnorm
 hnorm <- function(H, mean = 0.0, sd = 1.0, prime = 3L, burn = 30L) {
-    .Call('halton_hnorm', PACKAGE = 'halton', H, mean, sd, prime, burn)
+    .Call('_halton_hnorm', PACKAGE = 'halton', H, mean, sd, prime, burn)
 }
 
 #' Simulate draws from a gamma distribution using a halton sequence
@@ -47,7 +47,7 @@ hnorm <- function(H, mean = 0.0, sd = 1.0, prime = 3L, burn = 30L) {
 #' @param burn the number of elements to "burn" from the beginning of the halton sequence, defualts to 30
 #' @export hgamma
 hgamma <- function(H, shape = 0, scale = 1, prime = 3L, burn = 30L) {
-    .Call('halton_hgamma', PACKAGE = 'halton', H, shape, scale, prime, burn)
+    .Call('_halton_hgamma', PACKAGE = 'halton', H, shape, scale, prime, burn)
 }
 
 #' Simulate draws from a Log-Normal distribution using a halton sequence
@@ -58,7 +58,7 @@ hgamma <- function(H, shape = 0, scale = 1, prime = 3L, burn = 30L) {
 #' @param burn the number of elements to "burn" from the beginning of the halton sequence, defualts to 30
 #' @export hlnorm
 hlnorm <- function(H, mean = 0.5, sd = 0.25, prime = 3L, burn = 30L) {
-    .Call('halton_hlnorm', PACKAGE = 'halton', H, mean, sd, prime, burn)
+    .Call('_halton_hlnorm', PACKAGE = 'halton', H, mean, sd, prime, burn)
 }
 
 #' Multivariate normal inversion.
@@ -67,7 +67,7 @@ hlnorm <- function(H, mean = 0.5, sd = 0.25, prime = 3L, burn = 30L) {
 #' @param sigma the covariance matrix
 #' @export mvhnormInv
 mvhnormInv <- function(H, means, sigma, burn = 30L) {
-    .Call('halton_mvhnormInv', PACKAGE = 'halton', H, means, sigma, burn)
+    .Call('_halton_mvhnormInv', PACKAGE = 'halton', H, means, sigma, burn)
 }
 
 #' Multivariate normal.
@@ -76,10 +76,10 @@ mvhnormInv <- function(H, means, sigma, burn = 30L) {
 #' @param sigma the covariance matrix
 #' @export mvhnorm
 mvhnorm <- function(H, means, sigma, burn = 30L) {
-    .Call('halton_mvhnorm', PACKAGE = 'halton', H, means, sigma, burn)
+    .Call('_halton_mvhnorm', PACKAGE = 'halton', H, means, sigma, burn)
 }
 
 # Register entry points for exported C++ functions
 methods::setLoadAction(function(ns) {
-    .Call('halton_RcppExport_registerCCallable', PACKAGE = 'halton')
+    .Call('_halton_RcppExport_registerCCallable', PACKAGE = 'halton')
 })

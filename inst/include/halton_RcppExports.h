@@ -17,7 +17,7 @@ namespace halton {
             require("halton", Rcpp::Named("quietly") = true);
             typedef int(*Ptr_validate)(const char*);
             static Ptr_validate p_validate = (Ptr_validate)
-                R_GetCCallable("halton", "halton_RcppExport_validate");
+                R_GetCCallable("halton", "_halton_RcppExport_validate");
             if (!p_validate(sig)) {
                 throw Rcpp::function_not_exported(
                     "C++ function with signature '" + std::string(sig) + "' not found in halton");
@@ -30,12 +30,12 @@ namespace halton {
         static Ptr_getPrimes p_getPrimes = NULL;
         if (p_getPrimes == NULL) {
             validateSignature("arma::vec(*getPrimes)(int)");
-            p_getPrimes = (Ptr_getPrimes)R_GetCCallable("halton", "halton_getPrimes");
+            p_getPrimes = (Ptr_getPrimes)R_GetCCallable("halton", "_halton_getPrimes");
         }
         RObject rcpp_result_gen;
         {
             RNGScope RCPP_rngScope_gen;
-            rcpp_result_gen = p_getPrimes(Rcpp::wrap(n));
+            rcpp_result_gen = p_getPrimes(Shield<SEXP>(Rcpp::wrap(n)));
         }
         if (rcpp_result_gen.inherits("interrupted-error"))
             throw Rcpp::internal::InterruptedException();
@@ -49,12 +49,12 @@ namespace halton {
         static Ptr_hseq p_hseq = NULL;
         if (p_hseq == NULL) {
             validateSignature("NumericVector(*hseq)(int,int,int)");
-            p_hseq = (Ptr_hseq)R_GetCCallable("halton", "halton_hseq");
+            p_hseq = (Ptr_hseq)R_GetCCallable("halton", "_halton_hseq");
         }
         RObject rcpp_result_gen;
         {
             RNGScope RCPP_rngScope_gen;
-            rcpp_result_gen = p_hseq(Rcpp::wrap(H), Rcpp::wrap(prime), Rcpp::wrap(burn));
+            rcpp_result_gen = p_hseq(Shield<SEXP>(Rcpp::wrap(H)), Shield<SEXP>(Rcpp::wrap(prime)), Shield<SEXP>(Rcpp::wrap(burn)));
         }
         if (rcpp_result_gen.inherits("interrupted-error"))
             throw Rcpp::internal::InterruptedException();
@@ -68,12 +68,12 @@ namespace halton {
         static Ptr_hunif p_hunif = NULL;
         if (p_hunif == NULL) {
             validateSignature("NumericVector(*hunif)(int,double,double,int,int)");
-            p_hunif = (Ptr_hunif)R_GetCCallable("halton", "halton_hunif");
+            p_hunif = (Ptr_hunif)R_GetCCallable("halton", "_halton_hunif");
         }
         RObject rcpp_result_gen;
         {
             RNGScope RCPP_rngScope_gen;
-            rcpp_result_gen = p_hunif(Rcpp::wrap(H), Rcpp::wrap(min), Rcpp::wrap(max), Rcpp::wrap(prime), Rcpp::wrap(burn));
+            rcpp_result_gen = p_hunif(Shield<SEXP>(Rcpp::wrap(H)), Shield<SEXP>(Rcpp::wrap(min)), Shield<SEXP>(Rcpp::wrap(max)), Shield<SEXP>(Rcpp::wrap(prime)), Shield<SEXP>(Rcpp::wrap(burn)));
         }
         if (rcpp_result_gen.inherits("interrupted-error"))
             throw Rcpp::internal::InterruptedException();
@@ -87,12 +87,12 @@ namespace halton {
         static Ptr_hnorm p_hnorm = NULL;
         if (p_hnorm == NULL) {
             validateSignature("NumericVector(*hnorm)(int,double,double,int,int)");
-            p_hnorm = (Ptr_hnorm)R_GetCCallable("halton", "halton_hnorm");
+            p_hnorm = (Ptr_hnorm)R_GetCCallable("halton", "_halton_hnorm");
         }
         RObject rcpp_result_gen;
         {
             RNGScope RCPP_rngScope_gen;
-            rcpp_result_gen = p_hnorm(Rcpp::wrap(H), Rcpp::wrap(mean), Rcpp::wrap(sd), Rcpp::wrap(prime), Rcpp::wrap(burn));
+            rcpp_result_gen = p_hnorm(Shield<SEXP>(Rcpp::wrap(H)), Shield<SEXP>(Rcpp::wrap(mean)), Shield<SEXP>(Rcpp::wrap(sd)), Shield<SEXP>(Rcpp::wrap(prime)), Shield<SEXP>(Rcpp::wrap(burn)));
         }
         if (rcpp_result_gen.inherits("interrupted-error"))
             throw Rcpp::internal::InterruptedException();
@@ -106,12 +106,12 @@ namespace halton {
         static Ptr_hgamma p_hgamma = NULL;
         if (p_hgamma == NULL) {
             validateSignature("NumericVector(*hgamma)(int,double,double,int,int)");
-            p_hgamma = (Ptr_hgamma)R_GetCCallable("halton", "halton_hgamma");
+            p_hgamma = (Ptr_hgamma)R_GetCCallable("halton", "_halton_hgamma");
         }
         RObject rcpp_result_gen;
         {
             RNGScope RCPP_rngScope_gen;
-            rcpp_result_gen = p_hgamma(Rcpp::wrap(H), Rcpp::wrap(shape), Rcpp::wrap(scale), Rcpp::wrap(prime), Rcpp::wrap(burn));
+            rcpp_result_gen = p_hgamma(Shield<SEXP>(Rcpp::wrap(H)), Shield<SEXP>(Rcpp::wrap(shape)), Shield<SEXP>(Rcpp::wrap(scale)), Shield<SEXP>(Rcpp::wrap(prime)), Shield<SEXP>(Rcpp::wrap(burn)));
         }
         if (rcpp_result_gen.inherits("interrupted-error"))
             throw Rcpp::internal::InterruptedException();
@@ -125,12 +125,12 @@ namespace halton {
         static Ptr_hlnorm p_hlnorm = NULL;
         if (p_hlnorm == NULL) {
             validateSignature("NumericVector(*hlnorm)(int,double,double,int,int)");
-            p_hlnorm = (Ptr_hlnorm)R_GetCCallable("halton", "halton_hlnorm");
+            p_hlnorm = (Ptr_hlnorm)R_GetCCallable("halton", "_halton_hlnorm");
         }
         RObject rcpp_result_gen;
         {
             RNGScope RCPP_rngScope_gen;
-            rcpp_result_gen = p_hlnorm(Rcpp::wrap(H), Rcpp::wrap(mean), Rcpp::wrap(sd), Rcpp::wrap(prime), Rcpp::wrap(burn));
+            rcpp_result_gen = p_hlnorm(Shield<SEXP>(Rcpp::wrap(H)), Shield<SEXP>(Rcpp::wrap(mean)), Shield<SEXP>(Rcpp::wrap(sd)), Shield<SEXP>(Rcpp::wrap(prime)), Shield<SEXP>(Rcpp::wrap(burn)));
         }
         if (rcpp_result_gen.inherits("interrupted-error"))
             throw Rcpp::internal::InterruptedException();
@@ -144,12 +144,12 @@ namespace halton {
         static Ptr_mvhnormInv p_mvhnormInv = NULL;
         if (p_mvhnormInv == NULL) {
             validateSignature("NumericMatrix(*mvhnormInv)(int,arma::rowvec,arma::mat,int)");
-            p_mvhnormInv = (Ptr_mvhnormInv)R_GetCCallable("halton", "halton_mvhnormInv");
+            p_mvhnormInv = (Ptr_mvhnormInv)R_GetCCallable("halton", "_halton_mvhnormInv");
         }
         RObject rcpp_result_gen;
         {
             RNGScope RCPP_rngScope_gen;
-            rcpp_result_gen = p_mvhnormInv(Rcpp::wrap(H), Rcpp::wrap(means), Rcpp::wrap(sigma), Rcpp::wrap(burn));
+            rcpp_result_gen = p_mvhnormInv(Shield<SEXP>(Rcpp::wrap(H)), Shield<SEXP>(Rcpp::wrap(means)), Shield<SEXP>(Rcpp::wrap(sigma)), Shield<SEXP>(Rcpp::wrap(burn)));
         }
         if (rcpp_result_gen.inherits("interrupted-error"))
             throw Rcpp::internal::InterruptedException();
@@ -163,12 +163,12 @@ namespace halton {
         static Ptr_mvhnorm p_mvhnorm = NULL;
         if (p_mvhnorm == NULL) {
             validateSignature("arma::mat(*mvhnorm)(int,arma::rowvec,arma::mat,int)");
-            p_mvhnorm = (Ptr_mvhnorm)R_GetCCallable("halton", "halton_mvhnorm");
+            p_mvhnorm = (Ptr_mvhnorm)R_GetCCallable("halton", "_halton_mvhnorm");
         }
         RObject rcpp_result_gen;
         {
             RNGScope RCPP_rngScope_gen;
-            rcpp_result_gen = p_mvhnorm(Rcpp::wrap(H), Rcpp::wrap(means), Rcpp::wrap(sigma), Rcpp::wrap(burn));
+            rcpp_result_gen = p_mvhnorm(Shield<SEXP>(Rcpp::wrap(H)), Shield<SEXP>(Rcpp::wrap(means)), Shield<SEXP>(Rcpp::wrap(sigma)), Shield<SEXP>(Rcpp::wrap(burn)));
         }
         if (rcpp_result_gen.inherits("interrupted-error"))
             throw Rcpp::internal::InterruptedException();
