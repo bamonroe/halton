@@ -16,4 +16,3 @@ mvhnorm(H, means, sigma, burn = 30L)
 \description{
 Multivariate normal.
 }
-

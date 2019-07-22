@@ -20,4 +20,3 @@ hgamma(H, shape = 0, scale = 1, prime = 3L, burn = 30L)
 \description{
 Simulate draws from a gamma distribution using a halton sequence
 }
-

@@ -20,4 +20,3 @@ hunif(H, min = 0, max = 1, prime = 3L, burn = 30L)
 \description{
 Generate uniformly distributed numbers using a Halton sequence
 }
-

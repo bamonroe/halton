@@ -20,4 +20,3 @@ hnorm(H, mean = 0, sd = 1, prime = 3L, burn = 30L)
 \description{
 Simulate draws from a normal distribution using a halton sequence
 }
-

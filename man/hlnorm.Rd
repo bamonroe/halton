@@ -20,4 +20,3 @@ hlnorm(H, mean = 0.5, sd = 0.25, prime = 3L, burn = 30L)
 \description{
 Simulate draws from a Log-Normal distribution using a halton sequence
 }
-

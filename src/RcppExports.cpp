@@ -30,6 +30,10 @@ RcppExport SEXP _halton_getPrimes(SEXP nSEXP) {
         UNPROTECT(1);
         Rf_onintr();
     }
+    bool rcpp_isLongjump_gen = Rcpp::internal::isLongjumpSentinel(rcpp_result_gen);
+    if (rcpp_isLongjump_gen) {
+        Rcpp::internal::resumeJump(rcpp_result_gen);
+    }
     Rboolean rcpp_isError_gen = Rf_inherits(rcpp_result_gen, "try-error");
     if (rcpp_isError_gen) {
         SEXP rcpp_msgSEXP_gen = Rf_asChar(rcpp_result_gen);
@@ -61,6 +65,10 @@ RcppExport SEXP _halton_hseq(SEXP HSEXP, SEXP primeSEXP, SEXP burnSEXP) {
     if (rcpp_isInterrupt_gen) {
         UNPROTECT(1);
         Rf_onintr();
+    }
+    bool rcpp_isLongjump_gen = Rcpp::internal::isLongjumpSentinel(rcpp_result_gen);
+    if (rcpp_isLongjump_gen) {
+        Rcpp::internal::resumeJump(rcpp_result_gen);
     }
     Rboolean rcpp_isError_gen = Rf_inherits(rcpp_result_gen, "try-error");
     if (rcpp_isError_gen) {
@@ -96,6 +104,10 @@ RcppExport SEXP _halton_hunif(SEXP HSEXP, SEXP minSEXP, SEXP maxSEXP, SEXP prime
         UNPROTECT(1);
         Rf_onintr();
     }
+    bool rcpp_isLongjump_gen = Rcpp::internal::isLongjumpSentinel(rcpp_result_gen);
+    if (rcpp_isLongjump_gen) {
+        Rcpp::internal::resumeJump(rcpp_result_gen);
+    }
     Rboolean rcpp_isError_gen = Rf_inherits(rcpp_result_gen, "try-error");
     if (rcpp_isError_gen) {
         SEXP rcpp_msgSEXP_gen = Rf_asChar(rcpp_result_gen);
@@ -129,6 +141,10 @@ RcppExport SEXP _halton_hnorm(SEXP HSEXP, SEXP meanSEXP, SEXP sdSEXP, SEXP prime
     if (rcpp_isInterrupt_gen) {
         UNPROTECT(1);
         Rf_onintr();
+    }
+    bool rcpp_isLongjump_gen = Rcpp::internal::isLongjumpSentinel(rcpp_result_gen);
+    if (rcpp_isLongjump_gen) {
+        Rcpp::internal::resumeJump(rcpp_result_gen);
     }
     Rboolean rcpp_isError_gen = Rf_inherits(rcpp_result_gen, "try-error");
     if (rcpp_isError_gen) {
@@ -164,6 +180,10 @@ RcppExport SEXP _halton_hgamma(SEXP HSEXP, SEXP shapeSEXP, SEXP scaleSEXP, SEXP 
         UNPROTECT(1);
         Rf_onintr();
     }
+    bool rcpp_isLongjump_gen = Rcpp::internal::isLongjumpSentinel(rcpp_result_gen);
+    if (rcpp_isLongjump_gen) {
+        Rcpp::internal::resumeJump(rcpp_result_gen);
+    }
     Rboolean rcpp_isError_gen = Rf_inherits(rcpp_result_gen, "try-error");
     if (rcpp_isError_gen) {
         SEXP rcpp_msgSEXP_gen = Rf_asChar(rcpp_result_gen);
@@ -198,6 +218,10 @@ RcppExport SEXP _halton_hlnorm(SEXP HSEXP, SEXP meanSEXP, SEXP sdSEXP, SEXP prim
         UNPROTECT(1);
         Rf_onintr();
     }
+    bool rcpp_isLongjump_gen = Rcpp::internal::isLongjumpSentinel(rcpp_result_gen);
+    if (rcpp_isLongjump_gen) {
+        Rcpp::internal::resumeJump(rcpp_result_gen);
+    }
     Rboolean rcpp_isError_gen = Rf_inherits(rcpp_result_gen, "try-error");
     if (rcpp_isError_gen) {
         SEXP rcpp_msgSEXP_gen = Rf_asChar(rcpp_result_gen);
@@ -231,6 +255,10 @@ RcppExport SEXP _halton_mvhnormInv(SEXP HSEXP, SEXP meansSEXP, SEXP sigmaSEXP, S
         UNPROTECT(1);
         Rf_onintr();
     }
+    bool rcpp_isLongjump_gen = Rcpp::internal::isLongjumpSentinel(rcpp_result_gen);
+    if (rcpp_isLongjump_gen) {
+        Rcpp::internal::resumeJump(rcpp_result_gen);
+    }
     Rboolean rcpp_isError_gen = Rf_inherits(rcpp_result_gen, "try-error");
     if (rcpp_isError_gen) {
         SEXP rcpp_msgSEXP_gen = Rf_asChar(rcpp_result_gen);
@@ -263,6 +291,10 @@ RcppExport SEXP _halton_mvhnorm(SEXP HSEXP, SEXP meansSEXP, SEXP sigmaSEXP, SEXP
     if (rcpp_isInterrupt_gen) {
         UNPROTECT(1);
         Rf_onintr();
+    }
+    bool rcpp_isLongjump_gen = Rcpp::internal::isLongjumpSentinel(rcpp_result_gen);
+    if (rcpp_isLongjump_gen) {
+        Rcpp::internal::resumeJump(rcpp_result_gen);
     }
     Rboolean rcpp_isError_gen = Rf_inherits(rcpp_result_gen, "try-error");
     if (rcpp_isError_gen) {
@@ -304,16 +336,6 @@ RcppExport SEXP _halton_RcppExport_registerCCallable() {
     return R_NilValue;
 }
 
-RcppExport SEXP halton_getPrimes(SEXP);
-RcppExport SEXP halton_hgamma(SEXP, SEXP, SEXP, SEXP, SEXP);
-RcppExport SEXP halton_hlnorm(SEXP, SEXP, SEXP, SEXP, SEXP);
-RcppExport SEXP halton_hnorm(SEXP, SEXP, SEXP, SEXP, SEXP);
-RcppExport SEXP halton_hseq(SEXP, SEXP, SEXP);
-RcppExport SEXP halton_hunif(SEXP, SEXP, SEXP, SEXP, SEXP);
-RcppExport SEXP halton_mvhnorm(SEXP, SEXP, SEXP, SEXP);
-RcppExport SEXP halton_mvhnormInv(SEXP, SEXP, SEXP, SEXP);
-RcppExport SEXP halton_RcppExport_registerCCallable();
-
 static const R_CallMethodDef CallEntries[] = {
     {"_halton_getPrimes", (DL_FUNC) &_halton_getPrimes, 1},
     {"_halton_hseq", (DL_FUNC) &_halton_hseq, 3},
@@ -324,15 +346,6 @@ static const R_CallMethodDef CallEntries[] = {
     {"_halton_mvhnormInv", (DL_FUNC) &_halton_mvhnormInv, 4},
     {"_halton_mvhnorm", (DL_FUNC) &_halton_mvhnorm, 4},
     {"_halton_RcppExport_registerCCallable", (DL_FUNC) &_halton_RcppExport_registerCCallable, 0},
-    {"halton_getPrimes",                    (DL_FUNC) &halton_getPrimes,                    1},
-    {"halton_hgamma",                       (DL_FUNC) &halton_hgamma,                       5},
-    {"halton_hlnorm",                       (DL_FUNC) &halton_hlnorm,                       5},
-    {"halton_hnorm",                        (DL_FUNC) &halton_hnorm,                        5},
-    {"halton_hseq",                         (DL_FUNC) &halton_hseq,                         3},
-    {"halton_hunif",                        (DL_FUNC) &halton_hunif,                        5},
-    {"halton_mvhnorm",                      (DL_FUNC) &halton_mvhnorm,                      4},
-    {"halton_mvhnormInv",                   (DL_FUNC) &halton_mvhnormInv,                   4},
-    {"halton_RcppExport_registerCCallable", (DL_FUNC) &halton_RcppExport_registerCCallable, 0},
     {NULL, NULL, 0}
 };
 

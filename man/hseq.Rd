@@ -16,4 +16,3 @@ hseq(H, prime = 3L, burn = 30L)
 \description{
 Generate a halton sequence from a base number
 }
-

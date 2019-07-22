@@ -12,4 +12,3 @@ getPrimes(n)
 \description{
 Get n prime numbers
 }
-
